@@ -24,16 +24,14 @@
       border-radius: 8px;
       box-shadow: 0 4px 18px rgba(60, 64, 67, 0.16);
     }
-    h1 { margin: 0 0 12px; color: #202124; font-size: 24px; }
+    h1 { margin: 0 0 12px; color: #b3261e; font-size: 21px; }
     p { margin: 0 0 18px; color: #3c4043; }
-    a { color: #1a73e8; }
-    details { margin-top: 24px; color: #5f6368; }
-    summary { cursor: pointer; }
     #error-message {
       display: block;
-      margin: 12px 0;
+      margin-bottom: 14px;
       padding: 12px;
       background: #f8f9fa;
+      border-left: 3px solid #b3261e;
       font: 13px/1.5 monospace;
       overflow-wrap: anywhere;
     }
@@ -48,14 +46,10 @@
 </head>
 <body>
   <main role="alert" aria-live="assertive">
-    <h1>Something went wrong</h1>
-    <p>We couldn't load this page. Please try again in a moment.</p>
-    <p>If the problem continues, contact us at <a href="mailto:sriranganathtutorial06@gmail.com">sriranganathtutorial06@gmail.com</a>.</p>
-    <details>
-      <summary>Technical details</summary>
-      <code id="error-message">Waiting for error details…</code>
-      <pre id="error-stack"></pre>
-    </details>
+    <h1>Uncaught JavaScript exception</h1>
+    <p>The application stopped after an unhandled runtime error.</p>
+    <code id="error-message">Waiting for runtime error details…</code>
+    <pre id="error-stack"></pre>
   </main>
   <script>
     window.addEventListener('error', (event) => {

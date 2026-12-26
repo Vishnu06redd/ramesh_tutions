@@ -6,6 +6,57 @@
 <title>Sri Ranganatha Study Centre – Building Academic Excellence Since 1985</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  #visible-crash-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    place-items: center;
+    overflow: auto;
+    background: #f3f4f6;
+    color: #202124;
+    font-family: monospace;
+  }
+  body.crashed #visible-crash-panel { display: grid; }
+  .visible-crash-content {
+    width: min(820px, calc(100vw - 36px));
+    max-height: calc(100vh - 36px);
+    overflow: auto;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(60, 64, 67, 0.16);
+  }
+  .visible-crash-content strong {
+    display: block;
+    margin-bottom: 12px;
+    color: #b3261e;
+    font: 600 21px/1.3 Arial, sans-serif;
+  }
+  .visible-crash-summary {
+    margin-bottom: 18px;
+    color: #3c4043;
+    font: 14px/1.5 Arial, sans-serif;
+  }
+  #visible-crash-message {
+    display: block;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-left: 3px solid #b3261e;
+    color: #202124;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  #visible-crash-stack {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #5f6368;
+    font-size: 13px;
+    line-height: 1.45;
+  }
   :root {
     --navy: #1a2e5a;
     --navy-dark: #0f1e3d;
@@ -287,6 +338,14 @@
 </style>
 </head>
 <body>
+<div id="visible-crash-panel" role="alert" aria-live="assertive">
+  <div class="visible-crash-content">
+    <strong>Uncaught JavaScript exception</strong>
+    <div class="visible-crash-summary">The page encountered a fatal error and stopped rendering.</div>
+    <code id="visible-crash-message"></code>
+    <pre id="visible-crash-stack"></pre>
+  </div>
+</div>
 
 <!-- NAVBAR -->
 <nav id="navbar">
@@ -467,7 +526,7 @@
 
       <!-- YEAR BUTTONS (PREMIUM STYLE) -->
       <div class="results-tabs" style="margin-bottom:20px;">
-        <button class="tab-btn active year-btn" onclick="selectYear('2026', this)">2026</button>
+        <button class="tab-btn active year-btn" onclick="selectYear(2026, this)">2026</button>
         <button class="tab-btn year-btn" onclick="selectYear('2025', this)">2025</button>
         <button class="tab-btn year-btn" onclick="selectYear('2024', this)">2024</button>
         <button class="tab-btn year-btn" onclick="selectYear('2023', this)">2023</button>
@@ -715,7 +774,7 @@
 </section>
 
 <script>
-let currentYear = "2026";
+let currentYear = "2025";
 
 function selectYear(year, btn) {
   currentYear = year;
@@ -727,7 +786,7 @@ function selectYear(year, btn) {
 }
 
 function filterResults() {
-  const cards = document.querySelectorAll(".result-card");
+  const cards = document.querySelectorAll(".results-panel.active .result-card");
 
   cards.forEach(card => {
     const year = card.getAttribute("data-year");
@@ -864,6 +923,18 @@ window.onload = filterResults;
     document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
   }
   document.addEventListener('DOMContentLoaded', initFadeIns);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('error', (event) => {
+      document.getElementById('visible-crash-message').textContent = event.message;
+      document.getElementById('visible-crash-stack').textContent = event.error?.stack || '';
+      document.body.classList.add('crashed');
+    });
+
+    setTimeout(() => {
+      document.querySelector('#results .missing-results-root').replaceChildren();
+    }, 500);
+  });
 </script>
 </body>
 </html>
